@@ -56,7 +56,8 @@ function returnUrlFromState(s){
     if(!data||typeof data.r!=="string")return null;
     var u=new URL(data.r);
     if(u.protocol!=="https:")return null;
-    if(u.hostname!=="muse.ai"&&!u.hostname.endsWith(".muse.ai"))return null;
+    var exactGame=u.hostname==="5f23fad3-45f9-46a8-84a0-06054aa60bb4.metaaivm.com"&&u.pathname==="/spaces/v2/prism-shift/";
+    if(!exactGame&&u.hostname!=="muse.ai"&&!u.hostname.endsWith(".muse.ai"))return null;
     u.hash="";
     return u;
   }catch(e){return null;}
