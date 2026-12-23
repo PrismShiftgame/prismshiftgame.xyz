@@ -2,124 +2,316 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PRISM SHIFT — Official Site | Crystal Match-3 RPG</title>
 <meta name="description" content="PRISM SHIFT is a crystal match-3 RPG with the unique Spectral Shift. 80 story stops, 8 chapters, fair tournaments, Prince Prisma's equipment and living crystals. Play free in your browser.">
+<meta name="theme-color" content="#04101f">
+<link rel="canonical" href="https://prismshiftgame.xyz/">
 <meta property="og:title" content="PRISM SHIFT — One touch. One move. Endless possibilities.">
 <meta property="og:description" content="A crystal match-3 RPG. Change a crystal's color without moving it, grow living crystals and save the Frozen Heart.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://prismshiftgame.xyz/">
-<meta property="og:image" content="https://prismshiftgame.xyz/assets/menu.jpg">
+<meta property="og:image" content="https://prismshiftgame.xyz/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/logo.png">
+<link rel="preload" as="image" href="/assets/intro-poster.jpg">
+<link rel="preload" as="image" href="/assets/logo-full.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"PRISM SHIFT","url":"https://prismshiftgame.xyz/","image":"https://prismshiftgame.xyz/assets/og-cover.jpg","genre":["Match-3","Role-playing"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","inLanguage":["sk","cs","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Mgr. Miroslav Zalom"}}</script>
 <style>
-:root{--bg:#061226;--panel:#0b1e3d;--panel2:#0e2750;--gold:#f2c14e;--gold2:#ffdf8a;--text:#eef4ff;--muted:#b9cbe6;--line:rgba(242,193,78,.35)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(1100px 600px at 80% -10%,#17407e 0,transparent 60%),radial-gradient(900px 500px at 0 10%,#0d5c63 0,transparent 55%),var(--bg);color:var(--text);line-height:1.6}
-a{color:var(--gold2)}img{max-width:100%;display:block}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;z-index:10;background:rgba(6,18,38,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;gap:18px;padding:10px 0;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;color:var(--text);text-decoration:none}
-.brand img{width:42px;height:42px;border-radius:10px}
-.nav nav{display:flex;gap:16px;flex-wrap:wrap;margin-left:auto}
-.nav nav a{color:var(--muted);text-decoration:none;font-weight:600}.nav nav a:hover{color:var(--gold2)}
-.lang button{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:4px 10px;cursor:pointer;font-weight:700}
-.lang button.on{background:var(--gold);color:#231600;border-color:var(--gold)}
-.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;padding:56px 0 40px}
-.hero .logo{width:min(340px,80%);margin-bottom:8px;filter:drop-shadow(0 10px 30px rgba(242,193,78,.25))}
-h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.12;margin:.2em 0}
-.tag{color:var(--gold2);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-.lead{font-size:1.15rem;color:var(--muted);max-width:34em}
-.cta{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0 14px}
-.btn{display:inline-block;padding:14px 28px;border-radius:999px;font-weight:800;text-decoration:none;font-size:1.05rem}
-.btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231600;box-shadow:0 8px 24px rgba(242,193,78,.35)}
-.btn-ghost{border:1px solid var(--line);color:var(--text)}
-.note{color:var(--muted);font-size:.95rem}
-.phone{justify-self:center;width:min(340px,88vw);border-radius:34px;border:3px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 8px rgba(11,30,61,.7);overflow:hidden}
-.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.badge{border:1px solid var(--line);border-radius:999px;padding:5px 14px;color:var(--muted);font-weight:600;font-size:.92rem}
-section{padding:44px 0}
-h2{font-size:clamp(1.6rem,3.5vw,2.3rem);margin:0 0 8px}
-.sub{color:var(--muted);max-width:46em;margin-top:0}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:26px}
-.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:24px}
-.card .ico{font-size:2rem}.card h3{margin:.4em 0}.card p{color:var(--muted);margin:0}
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-top:26px}
-.gallery figure{margin:0}.gallery img{border-radius:20px;border:2px solid var(--line)}
-.gallery figcaption{text-align:center;color:var(--muted);font-weight:600;margin-top:8px;font-size:.95rem}
-.news{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:24px;padding:28px}
-.news .ver{color:var(--gold);font-weight:800;letter-spacing:.08em}
-.news ul{color:var(--muted);padding-left:1.2em}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:26px}
-.step{background:rgba(11,30,61,.65);border:1px solid var(--line);border-radius:20px;padding:22px}
-.step b{color:var(--gold);font-size:1.6rem}.step p{color:var(--muted)}
-footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);font-size:.95rem}
+:root{
+--bg:#04101f;--bg2:#071a33;--panel:rgba(9,28,55,.72);--panel-solid:#0a2144;--gold:#f2c14e;--gold2:#ffe49a;--gold3:#b9821e;
+--text:#f2f7ff;--muted:#bdd0ea;--muted2:#8fa9c9;--line:rgba(242,193,78,.34);--line-soft:rgba(160,200,255,.16);
+--cyan:#55e6ff;--violet:#b78cff;--pink:#ff7ad9;--radius:26px;--shadow:0 30px 80px rgba(0,0,0,.5)
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.62;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-3;background:linear-gradient(180deg,rgba(4,16,31,.58),rgba(4,16,31,.9) 58%,#04101f),url('/assets/kingdom-bg.jpg') center 24%/cover no-repeat;filter:saturate(1.12)}
+body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(900px 520px at 82% -8%,rgba(85,230,255,.16),transparent 62%),radial-gradient(760px 480px at 4% 18%,rgba(183,140,255,.13),transparent 60%),radial-gradient(900px 600px at 50% 112%,rgba(242,193,78,.1),transparent 62%)}
+a{color:var(--gold2)}img{max-width:100%;display:block}button{font:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:8px}
+.skip{position:fixed;left:16px;top:-80px;z-index:100;background:var(--gold);color:#231600;padding:10px 16px;border-radius:999px;font-weight:800;transition:top .2s}.skip:focus{top:14px}
+.wrap{width:min(1180px,calc(100% - 40px));margin-inline:auto}
+/* Header */
+header{position:fixed;inset:0 0 auto;z-index:50;background:linear-gradient(180deg,rgba(3,12,25,.88),rgba(3,12,25,.58));backdrop-filter:blur(16px) saturate(1.25);border-bottom:1px solid rgba(242,193,78,.22)}
+.nav{min-height:72px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:11px;color:var(--text);text-decoration:none;font-weight:900;letter-spacing:.16em;font-size:.92rem;white-space:nowrap}
+.brand img{width:44px;height:44px;border-radius:12px;box-shadow:0 0 0 1px var(--line),0 8px 24px rgba(0,0,0,.4)}
+.brand small{display:block;color:var(--gold2);letter-spacing:.24em;font-size:.58rem;margin-top:1px}
+.nav nav{display:flex;align-items:center;gap:4px;margin-left:auto}
+.nav nav>a{color:var(--muted);text-decoration:none;font-weight:700;font-size:.94rem;padding:9px 11px;border-radius:999px;transition:.2s}
+.nav nav>a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.nav-play{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231600!important;box-shadow:0 8px 24px rgba(242,193,78,.28)}
+.lang{display:flex;gap:3px;margin-left:8px;padding:3px;border:1px solid var(--line-soft);border-radius:999px;background:rgba(255,255,255,.04)}
+.lang button{background:transparent;border:0;color:var(--muted);border-radius:999px;padding:5px 9px;cursor:pointer;font-weight:800;font-size:.78rem}
+.lang button.on{background:var(--gold);color:#231600}
+/* Hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:104px 0 58px;isolation:isolate}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%;z-index:-3;filter:saturate(1.14) contrast(1.04)}
+.hero-shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(3,12,25,.94) 0%,rgba(3,12,25,.8) 42%,rgba(3,12,25,.34) 72%,rgba(3,12,25,.42)),linear-gradient(0deg,var(--bg) 0%,transparent 24%),linear-gradient(180deg,rgba(3,12,25,.55),transparent 28%)}
+.aurora{position:absolute;z-index:-1;width:72vw;height:42vh;border-radius:50%;filter:blur(54px);opacity:.42;mix-blend-mode:screen;pointer-events:none}
+.aurora.a{right:-18vw;top:4vh;background:linear-gradient(100deg,transparent,#19ffb0 38%,#55e6ff 62%,transparent);transform:rotate(-14deg);animation:aurora 9s ease-in-out infinite alternate}
+.aurora.b{left:-24vw;top:18vh;background:linear-gradient(100deg,transparent,#8b5cff 45%,#ff7ad9 70%,transparent);transform:rotate(12deg);animation:aurora 12s ease-in-out infinite alternate-reverse}
+@keyframes aurora{from{transform:translate3d(-2%,0,0) rotate(-12deg) scaleX(.94);opacity:.28}to{transform:translate3d(4%,4%,0) rotate(-7deg) scaleX(1.08);opacity:.5}}
+#snow{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none;opacity:.82}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(290px,.62fr);gap:clamp(28px,6vw,84px);align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:rgba(4,16,31,.52);backdrop-filter:blur(10px);color:var(--gold2);font-size:.78rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:#42ffb2;box-shadow:0 0 16px #42ffb2;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{transform:scale(1.45);opacity:.65}}
+.logo-stage{position:relative;width:min(565px,96%);margin:12px 0 2px;transform-style:preserve-3d;will-change:transform}
+.logo-glow{position:absolute;inset:18% 4% 8%;background:radial-gradient(ellipse at center,rgba(255,214,110,.42),rgba(85,230,255,.16) 44%,transparent 72%);filter:blur(28px);animation:glow 4.8s ease-in-out infinite}
+@keyframes glow{50%{opacity:.62;transform:scale(1.06)}}
+.logo-full{position:relative;width:100%;height:auto;filter:drop-shadow(0 18px 34px rgba(0,0,0,.55)) drop-shadow(0 0 22px rgba(242,193,78,.24));animation:logoIn 1.25s cubic-bezier(.16,1,.3,1) both,logoFloat 6s ease-in-out 1.3s infinite}
+@keyframes logoIn{from{opacity:0;transform:translateY(34px) scale(.9);filter:blur(10px) drop-shadow(0 0 0 transparent)}to{opacity:1;transform:none}}
+@keyframes logoFloat{50%{transform:translateY(-8px) scale(1.012)}}
+.logo-shine{position:absolute;inset:0;background:linear-gradient(112deg,transparent 28%,rgba(255,255,255,.88) 47%,rgba(255,228,154,.5) 52%,transparent 68%);background-size:260% 100%;background-position:125% 0;-webkit-mask:url('/assets/logo-full.png') center/contain no-repeat;mask:url('/assets/logo-full.png') center/contain no-repeat;mix-blend-mode:screen;pointer-events:none;animation:shine 5.8s ease-in-out infinite}
+@keyframes shine{0%,58%{background-position:125% 0;opacity:0}68%{opacity:.9}86%,100%{background-position:-45% 0;opacity:0}}
+.spark{position:absolute;width:7px;height:7px;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);filter:drop-shadow(0 0 8px var(--gold2));animation:spark 3.6s ease-in-out infinite}
+.spark.s1{left:12%;top:20%}.spark.s2{right:15%;top:8%;animation-delay:1.1s}.spark.s3{right:5%;bottom:24%;animation-delay:2s}.spark.s4{left:28%;bottom:5%;animation-delay:.6s}
+@keyframes spark{0%,100%{transform:scale(.35) rotate(0);opacity:.25}50%{transform:scale(1.5) rotate(70deg);opacity:1}}
+.tag{margin:4px 0 10px;color:var(--gold2);font-weight:900;letter-spacing:.18em;text-transform:uppercase;font-size:.82rem;text-shadow:0 2px 18px #000}
+h1{font-size:clamp(2.3rem,4.6vw,4.15rem);line-height:1.02;letter-spacing:-.035em;margin:0;max-width:11.5em;text-wrap:balance;text-shadow:0 5px 34px rgba(0,0,0,.65)}
+h1 .grad{background:linear-gradient(92deg,#fff3c4,var(--gold) 42%,#7deeff 78%,#d9b6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(1.03rem,1.6vw,1.22rem);color:#d7e5f7;max-width:38em;margin:20px 0 0;text-shadow:0 2px 18px rgba(0,0,0,.8)}
+.cta{display:flex;gap:13px;flex-wrap:wrap;margin:30px 0 15px}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:14px 27px;border-radius:999px;font-weight:900;text-decoration:none;font-size:1.02rem;transition:transform .2s,box-shadow .2s,background .2s;overflow:hidden}
+.btn:hover{transform:translateY(-3px)}.btn:active{transform:translateY(-1px) scale(.99)}
+.btn-gold{background:linear-gradient(180deg,#fff0b8,var(--gold) 58%,#d99a25);color:#261700;box-shadow:0 16px 38px rgba(242,193,78,.38),inset 0 1px 0 #fff}
+.btn-gold::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.75),transparent 72%);transform:translateX(-130%);animation:btnShine 4.6s ease-in-out infinite}
+@keyframes btnShine{0%,62%{transform:translateX(-130%)}88%,100%{transform:translateX(130%)}}
+.btn-ghost{border:1px solid rgba(255,255,255,.34);color:#fff;background:rgba(5,20,40,.46);backdrop-filter:blur(12px)}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.note{color:#c8d9ef;font-size:.95rem;margin:0;text-shadow:0 2px 14px #000}
+.badges{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+.badge{border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:6px 13px;color:#e8f1ff;background:rgba(4,16,31,.45);backdrop-filter:blur(10px);font-weight:750;font-size:.88rem}
+.phone-wrap{position:relative;justify-self:center;width:min(322px,88vw);transform-style:preserve-3d;will-change:transform}
+.phone-wrap::before{content:"";position:absolute;inset:8% -16% 2%;background:radial-gradient(ellipse,rgba(85,230,255,.34),rgba(183,140,255,.18) 48%,transparent 72%);filter:blur(34px)}
+.phone{position:relative;border-radius:38px;border:3px solid rgba(255,228,154,.62);box-shadow:var(--shadow),0 0 0 9px rgba(5,18,36,.72),0 0 64px rgba(85,230,255,.22);overflow:hidden;animation:phoneFloat 7s ease-in-out infinite;background:#071a33}
+@keyframes phoneFloat{50%{transform:translateY(-12px) rotate(.6deg)}}
+.phone img{width:100%;aspect-ratio:595/788;object-fit:cover}
+.float-card{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;padding:11px 14px;border:1px solid var(--line);border-radius:18px;background:rgba(5,20,40,.78);backdrop-filter:blur(14px);box-shadow:0 18px 44px rgba(0,0,0,.42);font-weight:850;font-size:.9rem}
+.float-card small{display:block;color:var(--muted);font-weight:650}
+.float-card .gem{font-size:1.35rem;filter:drop-shadow(0 0 10px var(--cyan))}
+.float-card.one{left:-76px;top:17%;animation:floaty 5.5s ease-in-out infinite}
+.float-card.two{right:-62px;bottom:14%;animation:floaty 6.5s ease-in-out -2s infinite}
+@keyframes floaty{50%{transform:translateY(-10px)}}
+.scroll-cue{position:absolute;z-index:2;left:50%;bottom:22px;transform:translateX(-50%);color:#dbeafe;text-decoration:none;font-size:.76rem;font-weight:850;letter-spacing:.18em;text-transform:uppercase;text-align:center;opacity:.88}
+.scroll-cue span{display:block;width:24px;height:38px;margin:7px auto 0;border:2px solid rgba(255,255,255,.55);border-radius:999px;position:relative}
+.scroll-cue span::after{content:"";position:absolute;left:50%;top:7px;width:5px;height:8px;border-radius:99px;background:var(--gold2);transform:translateX(-50%);animation:cue 1.8s infinite}
+@keyframes cue{50%{transform:translate(-50%,11px);opacity:.25}}
+/* Marquee + sections */
+.marquee{position:relative;overflow:hidden;border-block:1px solid var(--line);background:linear-gradient(90deg,rgba(242,193,78,.14),rgba(85,230,255,.1),rgba(183,140,255,.13));backdrop-filter:blur(12px)}
+.marquee-track{display:flex;width:max-content;animation:marquee 30s linear infinite}
+.marquee span{padding:15px 24px;font-weight:900;letter-spacing:.13em;text-transform:uppercase;font-size:.82rem;white-space:nowrap;color:#eaf3ff}
+.marquee b{color:var(--gold2)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+section{position:relative;padding:clamp(72px,9vw,118px) 0}
+.section-head{max-width:780px;margin-bottom:38px}.section-head.center{margin-inline:auto;text-align:center}
+.kicker{color:var(--gold2);font-weight:900;letter-spacing:.18em;text-transform:uppercase;font-size:.78rem;margin:0 0 10px}
+h2{font-size:clamp(2rem,4.4vw,3.45rem);line-height:1.08;letter-spacing:-.03em;margin:0;text-wrap:balance}
+.sub{color:var(--muted);font-size:1.08rem;max-width:46em;margin:16px 0 0}.center .sub{margin-inline:auto}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-8px}
+.stat{padding:26px 20px;text-align:center;border:1px solid var(--line-soft);border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.025));backdrop-filter:blur(14px);box-shadow:0 18px 48px rgba(0,0,0,.24)}
+.stat strong{display:block;font-size:clamp(2rem,4vw,3.2rem);line-height:1;color:var(--gold2);text-shadow:0 0 28px rgba(242,193,78,.28)}
+.stat span{color:var(--muted);font-weight:750}
+/* Bento features */
+.bento{display:grid;grid-template-columns:1.25fr .75fr .75fr;grid-auto-rows:minmax(235px,auto);gap:18px}
+.card{position:relative;overflow:hidden;border:1px solid var(--line-soft);border-radius:var(--radius);background:linear-gradient(160deg,rgba(18,48,88,.88),rgba(7,24,48,.82));box-shadow:0 24px 60px rgba(0,0,0,.3);transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-6px);border-color:var(--line)}
+.card .copy{position:relative;z-index:2;padding:28px}
+.card h3{font-size:1.45rem;line-height:1.15;margin:12px 0 9px}.card p{color:var(--muted);margin:0}
+.ico{width:52px;height:52px;display:grid;place-items:center;border-radius:17px;background:linear-gradient(145deg,rgba(255,228,154,.22),rgba(85,230,255,.12));border:1px solid var(--line);font-size:1.55rem;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.card.feature{grid-row:span 2;min-height:540px;display:flex;align-items:flex-end}
+.card.feature>img,.card.wide>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 28%;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.card:hover>img{transform:scale(1.045)}
+.card.feature::after,.card.wide::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(3,12,25,.96) 4%,rgba(3,12,25,.48) 48%,transparent 76%)}
+.card.wide{grid-column:span 2;min-height:300px;display:flex;align-items:flex-end}
+.card.wide .copy{max-width:620px}
+.mini-tag{display:inline-block;padding:5px 10px;border-radius:999px;background:rgba(242,193,78,.16);border:1px solid var(--line);color:var(--gold2);font-size:.72rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
+/* Interactive Shift */
+.shift-lab{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,6vw,72px);align-items:center;padding:clamp(28px,5vw,54px);border:1px solid var(--line);border-radius:34px;background:radial-gradient(650px 420px at 88% 0,rgba(85,230,255,.18),transparent 62%),linear-gradient(145deg,rgba(15,42,78,.92),rgba(5,18,36,.9));box-shadow:var(--shadow);overflow:hidden}
+.steps{display:grid;gap:14px;margin-top:28px}
+.step{display:flex;gap:16px;padding:17px;border:1px solid var(--line-soft);border-radius:20px;background:rgba(255,255,255,.045)}
+.step b{flex:0 0 42px;height:42px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#261700;font-size:1.1rem}
+.step p{margin:0;color:var(--muted)}
+.board-shell{position:relative;padding:18px;border-radius:30px;background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.03));border:1px solid rgba(255,228,154,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 28px 70px rgba(0,0,0,.42)}
+.board{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;aspect-ratio:7/6}
+.cell{display:grid;place-items:center;border-radius:14px;background:rgba(3,14,29,.58);box-shadow:inset 0 0 0 1px rgba(160,200,255,.1)}
+.gem-shape{width:72%;aspect-ratio:1;clip-path:polygon(50% 0,92% 28%,78% 100%,22% 100%,8% 28%);background:linear-gradient(145deg,#fff8,var(--c) 34%,#071a33 125%);filter:drop-shadow(0 7px 10px rgba(0,0,0,.42)) drop-shadow(0 0 9px var(--c));transition:background .55s,transform .55s cubic-bezier(.16,1,.3,1),filter .55s}
+.cell:nth-child(3n) .gem-shape{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.cell:nth-child(4n) .gem-shape{clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%)}
+.board.shifted .gem-shape:not(.living){--c:var(--next);transform:rotate(180deg) scale(1.12)}
+.gem-shape.living{--c:#ffd84d;animation:living 1.7s ease-in-out infinite}
+@keyframes living{50%{transform:scale(1.18);filter:drop-shadow(0 0 20px #ffd84d)}}
+.board-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px;flex-wrap:wrap}
+.shift-btn{border:0;cursor:pointer;color:#261700;background:linear-gradient(90deg,#7deeff,#b78cff,#ff7ad9,#ffe49a);background-size:220% 100%;box-shadow:0 14px 34px rgba(183,140,255,.34)}
+.shift-btn:hover{background-position:100% 0}
+.chain{color:var(--gold2);font-weight:900;min-height:1.5em}
+/* Gallery */
+.gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:15px}
+.gallery figure{margin:0;position:relative;overflow:hidden;border-radius:24px;border:1px solid var(--line-soft);background:#071a33;box-shadow:0 22px 52px rgba(0,0,0,.34);cursor:zoom-in;transition:transform .3s,border-color .3s}
+.gallery figure:hover{transform:translateY(-7px) rotate(-.4deg);border-color:var(--line)}
+.gallery img{width:100%;aspect-ratio:595/788;object-fit:cover;transition:transform .7s}
+.gallery figure:hover img{transform:scale(1.05)}
+.gallery figcaption{position:absolute;inset:auto 0 0;padding:42px 14px 14px;background:linear-gradient(transparent,rgba(2,9,20,.94));font-weight:850;text-align:center}
+dialog.lightbox{border:0;padding:0;background:transparent;max-width:min(94vw,560px)}
+dialog.lightbox::backdrop{background:rgba(1,6,14,.88);backdrop-filter:blur(10px)}
+.lightbox img{max-height:88svh;width:auto;margin:auto;border-radius:28px;border:2px solid var(--line);box-shadow:var(--shadow)}
+.lightbox button{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(4,16,31,.82);color:#fff;font-size:1.3rem;cursor:pointer}
+/* News / FAQ / final */
+.news-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+.news{padding:clamp(28px,4vw,42px);border:1px solid var(--line);border-radius:30px;background:radial-gradient(520px 300px at 100% 0,rgba(242,193,78,.18),transparent 62%),linear-gradient(150deg,rgba(18,48,88,.94),rgba(6,22,44,.92));box-shadow:var(--shadow)}
+.news .ver{color:var(--gold2);font-weight:900;letter-spacing:.15em;font-size:.8rem}
+.news h3{font-size:2rem;margin:8px 0}.news ul{color:var(--muted);padding-left:1.25em}.news li{margin:.55em 0}
+.faq{display:grid;gap:12px}
+details{border:1px solid var(--line-soft);border-radius:20px;background:rgba(8,27,53,.72);backdrop-filter:blur(12px);overflow:hidden}
+summary{cursor:pointer;padding:19px 21px;font-weight:850;list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--gold2);font-size:1.35rem;line-height:1}
+details[open] summary::after{content:"−"}details p{margin:0;padding:0 21px 20px;color:var(--muted)}
+.final{position:relative;overflow:hidden;text-align:center;padding:clamp(64px,9vw,104px) 24px;border:1px solid var(--line);border-radius:38px;background:linear-gradient(0deg,rgba(3,12,25,.88),rgba(3,12,25,.42)),url('/assets/kingdom-bg.jpg') center 38%/cover;box-shadow:var(--shadow)}
+.final .logo-full{width:min(520px,92%);margin:0 auto 8px}
+.final p{color:#dbeafe;max-width:42em;margin-inline:auto}
+.final .cta{justify-content:center}
+footer{border-top:1px solid var(--line-soft);padding:42px 0 50px;color:var(--muted);background:rgba(3,12,25,.72);backdrop-filter:blur(14px)}
+.footer-grid{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
 footer .links{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:14px}
-@media(max-width:820px){.hero{grid-template-columns:1fr;text-align:center}.lead{margin-inline:auto}.cta,.badges{justify-content:center}.hero .logo{margin-inline:auto}}
+footer a{color:#dbeafe;text-decoration:none;font-weight:700}footer a:hover{color:var(--gold2)}
+@media(max-width:1020px){
+ .hero-grid{grid-template-columns:1fr;text-align:center}.logo-stage{margin-inline:auto}.lead{margin-inline:auto}.cta,.badges{justify-content:center}
+ .phone-wrap{width:min(320px,84vw);margin-top:12px}.float-card.one{left:-18px}.float-card.two{right:-14px}
+ .bento{grid-template-columns:1fr 1fr}.card.feature{grid-column:span 2;min-height:520px}.card.wide{grid-column:span 2}
+ .gallery{grid-template-columns:repeat(3,1fr)}.shift-lab,.news-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:720px){
+ .wrap{width:calc(100% - 28px)}.nav{min-height:64px;gap:8px}.brand{gap:7px;font-size:.76rem;letter-spacing:.09em}.brand img{width:38px;height:38px}.brand small{display:none}.nav nav{gap:2px}.nav nav>a:not(.nav-play){display:none}.nav nav>a{padding:8px 10px;white-space:nowrap;font-size:.86rem}.lang{margin-left:1px}.lang button{padding:4px 6px;font-size:.72rem}
+ .hero{padding:104px 0 86px}.hero-shade{background:linear-gradient(0deg,var(--bg) 0%,rgba(3,12,25,.28) 34%,rgba(3,12,25,.58)),linear-gradient(90deg,rgba(3,12,25,.72),rgba(3,12,25,.28))}
+ .eyebrow{font-size:.68rem}.logo-stage{width:104%;margin-left:-2%}.tag{letter-spacing:.12em}
+ .cta .btn{flex:1 1 100%}.float-card{font-size:.8rem;padding:9px 11px}.float-card.one{left:-4px}.float-card.two{right:-2px}
+ .bento{grid-template-columns:1fr}.card.feature,.card.wide{grid-column:auto}.card.feature{min-height:500px}
+ .gallery{grid-template-columns:repeat(2,1fr);gap:11px}.gallery figcaption{font-size:.88rem}
+ .stats{gap:11px}.stat{padding:21px 12px}.board{gap:4px}.cell{border-radius:9px}.board-shell{padding:11px;border-radius:22px}
+ .shift-lab{padding:24px 17px;border-radius:26px}.scroll-cue{display:none}
+}
+@media(max-height:1080px){.scroll-cue{display:none}}
+@media print{.skip,header,.hero-video,#snow,.marquee,.scroll-cue{display:none!important}.reveal{opacity:1!important;transform:none!important}}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+ .reveal{opacity:1;transform:none}.marquee-track{animation:none}#snow{display:none}
+}
 </style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
+<a class="skip" href="#main" data-i="skip">Skip to content</a>
 <header><div class="wrap nav">
-<a class="brand" href="/"><img src="/assets/logo.png" alt="PRISM SHIFT logo">PRISM SHIFT</a>
-<nav>
-<a href="#features" data-i="n1">Features</a><a href="#gallery" data-i="n2">Screenshots</a><a href="#news" data-i="n3">News</a><a href="#play" data-i="n4">Play</a>
-<span class="lang"><button data-lang="sk">SK</button> <button data-lang="cs">CS</button> <button data-lang="en">EN</button></span>
+<a class="brand" href="/" aria-label="PRISM SHIFT home"><img src="/assets/logo.png" alt=""><span>PRISM SHIFT<small>OFFICIAL SITE</small></span></a>
+<nav aria-label="Main">
+<a href="#features" data-i="n1">Features</a><a href="#shift" data-i="nshift">The Shift</a><a href="#gallery" data-i="n2">Screenshots</a><a href="#news" data-i="n3">News</a>
+<a class="nav-play" href="https://muse.ai/s/prism-shift-test-xcxq7agipxlxcrxk/VBYP04JV3TMFOrPh-VDY_MicqR3KPHMhV7qUHgBnaVE" data-i="n4">Play free</a>
+<span class="lang" aria-label="Language"><button type="button" data-lang="sk">SK</button><button type="button" data-lang="cs">CS</button><button type="button" data-lang="en">EN</button></span>
 </nav></div></header>
 
-<main class="wrap">
+<main id="main">
 <div class="hero">
+<video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="/assets/intro-poster.jpg" aria-hidden="true" data-wide="/assets/intro-loop-wide.mp4" data-portrait="/assets/intro-loop.mp4"></video>
+<div class="hero-shade"></div><div class="aurora a"></div><div class="aurora b"></div><canvas id="snow" aria-hidden="true"></canvas>
+<div class="wrap hero-grid">
 <div>
-<img class="logo" src="/assets/logo.png" alt="PRISM SHIFT — animated logo from the game">
+<span class="eyebrow"><i></i><span data-i="eyebrow">Version 1.2.0 · Play free in your browser</span></span>
+<div class="logo-stage" id="logoStage">
+<div class="logo-glow"></div>
+<img class="logo-full" src="/assets/logo-full.png" alt="PRISM SHIFT — full animated logo from the game" width="933" height="589">
+<div class="logo-shine" aria-hidden="true"></div>
+<span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span><span class="spark s4"></span>
+</div>
 <p class="tag">One touch. One move. Endless possibilities.</p>
-<h1 data-i="h1">The match-3 RPG where you change the color — not the place.</h1>
+<h1><span data-i="h1a">Change the color.</span><br><span class="grad" data-i="h1b">Not the place.</span></h1>
 <p class="lead" data-i="lead">Swap and match glowing crystals, then unleash the Spectral Shift: it recolors the whole board without moving a single crystal. Grow living crystals, break ice and stone, equip Prince Prisma and bring the Frozen Heart back to life.</p>
 <div class="cta">
-<a class="btn btn-gold" href="https://muse.ai/s/prism-shift-test-xcxq7agipxlxcrxk/VBYP04JV3TMFOrPh-VDY_MicqR3KPHMhV7qUHgBnaVE" data-i="play">▶ Play free now</a>
+<a class="btn btn-gold" href="https://muse.ai/s/prism-shift-test-xcxq7agipxlxcrxk/VBYP04JV3TMFOrPh-VDY_MicqR3KPHMhV7qUHgBnaVE"><span aria-hidden="true">▶</span><span data-i="play">Play free now</span></a>
 <a class="btn btn-ghost" href="https://prismshiftgame.itch.io/prism-shift" data-i="itch">Play on itch.io</a>
 </div>
 <p class="note" data-i="note">Free in your browser — no download. Play as a guest, or sign in with Google to save your progress anywhere.</p>
 <div class="badges"><span class="badge" data-i="b1">80 story stops</span><span class="badge" data-i="b2">8 chapters</span><span class="badge" data-i="b3">Fair tournaments</span><span class="badge" data-i="b4">No pay-to-win</span><span class="badge">SK · CS · EN</span></div>
 </div>
-<img class="phone" src="/assets/menu.jpg" alt="PRISM SHIFT main menu, version 1.2.0">
+<div class="phone-wrap" id="phoneWrap">
+<div class="phone"><img src="/assets/menu.jpg" alt="PRISM SHIFT main menu, version 1.2.0" width="595" height="788"></div>
+<div class="float-card one"><span class="gem">◆</span><span><span data-i="float1">Living crystals</span><small data-i="float1s">A surprise in every crack</small></span></div>
+<div class="float-card two"><span class="gem">♛</span><span><span data-i="float2">Prince's equipment</span><small data-i="float2s">24 items · 4 sets</small></span></div>
+</div>
+</div>
+<a class="scroll-cue" href="#features"><span data-i="scroll">Discover</span><span aria-hidden="true"></span></a>
 </div>
 
-<section id="features">
-<h2 data-i="f_h">Why players stay</h2>
-<p class="sub" data-i="f_sub">A familiar match-3 heart with one move no other game has — and a kingdom that grows with you.</p>
-<div class="cards">
-<div class="card"><div class="ico">🌈</div><h3 data-i="f1h">Spectral Shift</h3><p data-i="f1">Hold to preview, release to recolor every crystal on the board. Living crystals and bombs keep their color — and suddenly everything matches.</p></div>
-<div class="card"><div class="ico">✨</div><h3 data-i="f2h">Living crystals</h3><p data-i="f2">Golden crystals grow on your board. Harvest them for a safe bonus — or crack one open for a pure surprise.</p></div>
-<div class="card"><div class="ico">🗺️</div><h3 data-i="f3h">A story campaign</h3><p data-i="f3">80 hand-made stops across 8 chapters, from the First Light to the Beating Heart. Ice, stone, whirlpool abysses and Mrázko, guardian of winter.</p></div>
-<div class="card"><div class="ico">👑</div><h3 data-i="f4h">Prince's equipment</h3><p data-i="f4">6 slots, 24 items, 4 sets with real bonuses. Earned slowly by playing — never bought, never from loot boxes.</p></div>
-<div class="card"><div class="ico">🏆</div><h3 data-i="f5h">Fair tournaments</h3><p data-i="f5">Everyone plays the same board. No equipment advantage, no helpers, no pay-to-win — skill decides, and everyone who plays earns a reward.</p></div>
-<div class="card"><div class="ico">🎄</div><h3 data-i="f6h">Seasonal events</h3><p data-i="f6">Christmas Light is live now, with a daily gift and festive stops. A new Daily Challenge waits every day.</p></div>
-</div>
-</section>
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack">
+<span><b>◆</b> Spectral Shift</span><span><b>◆</b> 80 story stops</span><span><b>◆</b> Living crystals</span><span><b>◆</b> Fair tournaments</span><span><b>◆</b> Prince's equipment</span><span><b>◆</b> No pay-to-win</span><span><b>◆</b> Christmas Light</span><span><b>◆</b> SK · CS · EN</span>
+</div></div>
 
-<section>
-<h2 data-i="s_h">How the Shift works</h2>
+<section aria-label="Game highlights"><div class="wrap">
+<div class="stats reveal">
+<div class="stat"><strong data-count="80">80</strong><span data-i="stat1">story stops</span></div>
+<div class="stat"><strong data-count="8">8</strong><span data-i="stat2">chapters</span></div>
+<div class="stat"><strong data-count="24">24</strong><span data-i="stat3">equipment items</span></div>
+<div class="stat"><strong data-count="3">3</strong><span data-i="stat4">languages</span></div>
+</div>
+</div></section>
+
+<section id="features"><div class="wrap">
+<div class="section-head reveal"><p class="kicker" data-i="f_k">A kingdom worth returning to</p><h2 data-i="f_h">Why players stay</h2>
+<p class="sub" data-i="f_sub">A familiar match-3 heart with one move no other game has — and a kingdom that grows with you.</p></div>
+<div class="bento">
+<article class="card feature reveal"><img src="/assets/board.jpg" alt="PRISM SHIFT game board" loading="lazy"><div class="copy"><span class="mini-tag" data-i="only">Only in PRISM SHIFT</span><h3 data-i="f1h">Spectral Shift</h3><p data-i="f1">Hold to preview, release to recolor every crystal on the board. Living crystals and bombs keep their color — and suddenly everything matches.</p></div></article>
+<article class="card reveal"><div class="copy"><div class="ico">✨</div><h3 data-i="f2h">Living crystals</h3><p data-i="f2">Golden crystals grow on your board. Harvest them for a safe bonus — or crack one open for a pure surprise.</p></div></article>
+<article class="card reveal"><div class="copy"><div class="ico">♛</div><h3 data-i="f4h">Prince's equipment</h3><p data-i="f4">6 slots, 24 items, 4 sets with real bonuses. Earned slowly by playing — never bought, never from loot boxes.</p></div></article>
+<article class="card wide reveal"><img src="/assets/campaign-map.jpg" alt="PRISM SHIFT campaign map" loading="lazy"><div class="copy"><span class="mini-tag" data-i="storytag">The Frozen Heart</span><h3 data-i="f3h">A story campaign</h3><p data-i="f3">80 hand-made stops across 8 chapters, from the First Light to the Beating Heart. Ice, stone, whirlpool abysses and Mrázko, guardian of winter.</p></div></article>
+<article class="card reveal"><div class="copy"><div class="ico">🏆</div><h3 data-i="f5h">Fair tournaments</h3><p data-i="f5">Everyone plays the same board. No equipment advantage, no helpers, no pay-to-win — skill decides, and everyone who plays earns a reward.</p></div></article>
+<article class="card reveal"><div class="copy"><div class="ico">🎄</div><h3 data-i="f6h">Seasonal events</h3><p data-i="f6">Christmas Light is live now, with a daily gift and festive stops. A new Daily Challenge waits every day.</p></div></article>
+</div>
+</div></section>
+
+<section id="shift"><div class="wrap">
+<div class="shift-lab reveal">
+<div>
+<p class="kicker" data-i="s_k">Try the idea</p><h2 data-i="s_h">How the Shift works</h2>
+<p class="sub" data-i="s_sub">The crystals do not move. Their colors do. That one twist turns a blocked board into a chain reaction.</p>
 <div class="steps">
 <div class="step"><b>1</b><p data-i="s1">Match crystals as usual and charge the Shift with every match.</p></div>
 <div class="step"><b>2</b><p data-i="s2">Hold the Shift button to preview the new colors. Drag away to cancel.</p></div>
 <div class="step"><b>3</b><p data-i="s3">Release — the board recolors, living crystals keep theirs, and chains explode.</p></div>
 </div>
-</section>
-
-<section id="gallery">
-<h2 data-i="g_h">Screenshots</h2>
-<p class="sub" data-i="g_sub">Version 1.2.0, straight from the game.</p>
-<div class="gallery">
-<figure><img src="/assets/menu.jpg" alt="Main menu"><figcaption data-i="g1">Main menu</figcaption></figure>
-<figure><img src="/assets/board.jpg" alt="Game board"><figcaption data-i="g2">The board</figcaption></figure>
-<figure><img src="/assets/campaign-map.jpg" alt="Campaign map"><figcaption data-i="g3">Campaign map</figcaption></figure>
-<figure><img src="/assets/tournament.jpg" alt="Tournament"><figcaption data-i="g4">Tournament</figcaption></figure>
-<figure><img src="/assets/sign-in.jpg" alt="Sign in"><figcaption data-i="g5">Save your progress</figcaption></figure>
-<figure><img src="/assets/christmas.jpg" alt="Christmas Light event"><figcaption data-i="g6">Christmas Light</figcaption></figure>
 </div>
-</section>
+<div>
+<div class="board-shell">
+<div class="board" id="shiftBoard" aria-label="Interactive Spectral Shift preview"></div>
+<div class="board-actions">
+<button class="btn shift-btn" id="shiftButton" type="button"><span aria-hidden="true">◆</span><span data-i="shiftbtn">Release the Shift</span></button>
+<span class="chain" id="chainText" aria-live="polite"></span>
+</div>
+</div>
+<p class="note" style="margin-top:14px" data-i="shiftnote">Watch the golden living crystals — they keep their color while everything else changes.</p>
+</div>
+</div>
+</div></section>
 
-<section id="news">
-<h2 data-i="news_h">Latest news</h2>
-<div class="news">
+<section id="gallery"><div class="wrap">
+<div class="section-head center reveal"><p class="kicker" data-i="g_k">Straight from the kingdom</p><h2 data-i="g_h">Screenshots</h2>
+<p class="sub" data-i="g_sub">Version 1.2.0, straight from the game. Tap any image to see it larger.</p></div>
+<div class="gallery reveal">
+<figure tabindex="0"><img src="/assets/menu.jpg" alt="Main menu" loading="lazy"><figcaption data-i="g1">Main menu</figcaption></figure>
+<figure tabindex="0"><img src="/assets/board.jpg" alt="Game board" loading="lazy"><figcaption data-i="g2">The board</figcaption></figure>
+<figure tabindex="0"><img src="/assets/campaign-map.jpg" alt="Campaign map" loading="lazy"><figcaption data-i="g3">Campaign map</figcaption></figure>
+<figure tabindex="0"><img src="/assets/tournament.jpg" alt="Tournament" loading="lazy"><figcaption data-i="g4">Tournament</figcaption></figure>
+<figure tabindex="0"><img src="/assets/kingdom-bg.jpg" alt="The Frozen Heart kingdom under the aurora" loading="lazy"><figcaption data-i="g5">The Frozen Heart</figcaption></figure>
+<figure tabindex="0"><img src="/assets/christmas.jpg" alt="Christmas Light event" loading="lazy"><figcaption data-i="g6">Christmas Light</figcaption></figure>
+</div>
+</div></section>
+
+<section id="news"><div class="wrap">
+<div class="section-head reveal"><p class="kicker" data-i="news_k">From the kingdom</p><h2 data-i="news_h">Latest news</h2></div>
+<div class="news-grid">
+<article class="news reveal">
 <p class="ver" data-i="news_v">VERSION 1.2.0 · DECEMBER 23, 2026</p>
 <h3 data-i="news_t">Player accounts are here</h3>
 <ul>
@@ -128,37 +320,147 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:14px}
 <li data-i="news3">A new premium sign-in window and clearer privacy information.</li>
 </ul>
 <p class="note" data-i="news_n">PRISM SHIFT is made with the help of AI, guided and tested by a human. Thank you to every tester who helps us make it better.</p>
+</article>
+<div class="faq reveal">
+<details open><summary data-i="q1">Is PRISM SHIFT free?</summary><p data-i="a1">Yes. You can start playing free in your browser as a guest, with no download.</p></details>
+<details><summary data-i="q2">Do I need an account?</summary><p data-i="a2">No. Guests can play. Signing in with Google saves your progress, nickname and tournament place.</p></details>
+<details><summary data-i="q3">Is it pay-to-win?</summary><p data-i="a3">No. Equipment is earned by playing, tournaments use the same board for everyone, and there are no loot boxes.</p></details>
+<details><summary data-i="q4">Which languages can I play in?</summary><p data-i="a4">Slovak, Czech and English. The game can also follow your phone language automatically.</p></details>
 </div>
-</section>
+</div>
+</div></section>
 
-<section id="play" style="text-align:center">
+<section id="play"><div class="wrap">
+<div class="final reveal">
+<img class="logo-full" src="/assets/logo-full.png" alt="PRISM SHIFT" width="933" height="589" loading="lazy">
 <h2 data-i="p_h">Your kingdom is waiting</h2>
-<p class="sub" style="margin-inline:auto" data-i="p_sub">One touch. One move. Endless possibilities. Start as a guest — it takes five seconds.</p>
-<div class="cta" style="justify-content:center">
-<a class="btn btn-gold" href="https://muse.ai/s/prism-shift-test-xcxq7agipxlxcrxk/VBYP04JV3TMFOrPh-VDY_MicqR3KPHMhV7qUHgBnaVE" data-i="play2">▶ Play free now</a>
+<p data-i="p_sub">One touch. One move. Endless possibilities. Start as a guest — it takes five seconds.</p>
+<div class="cta">
+<a class="btn btn-gold" href="https://muse.ai/s/prism-shift-test-xcxq7agipxlxcrxk/VBYP04JV3TMFOrPh-VDY_MicqR3KPHMhV7qUHgBnaVE"><span aria-hidden="true">▶</span><span data-i="play2">Play free now</span></a>
 <a class="btn btn-ghost" href="https://www.facebook.com/profile.php?id=61597585736999">Facebook</a>
 <a class="btn btn-ghost" href="https://www.youtube.com/@PRISMSHIFT2027">YouTube</a>
 </div>
-</section>
+</div>
+</div></section>
 </main>
 
-<footer><div class="wrap">
+<footer><div class="wrap footer-grid">
+<div>
 <div class="links">
 <a href="/privacy" data-i="privacy">Privacy Policy</a><a href="/terms" data-i="terms">Terms of Service</a><a href="/data-deletion" data-i="del">Delete your data</a>
 <a href="mailto:prismshift2027@gmail.com">prismshift2027@gmail.com</a>
 </div>
 <p>© 2026 PRISM SHIFT · Mgr. Miroslav Zalom, Štefániková 37/9, 073 01 Sobrance, Slovak Republic.</p>
+</div>
+<p data-i="foot">One touch. One move. Endless possibilities.</p>
 </div></footer>
 
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot preview">
+<button type="button" id="lightboxClose" aria-label="Close">×</button>
+<img id="lightboxImg" src="/assets/menu.jpg" alt="">
+</dialog>
 <script>
 const T={
-sk:{n1:"Funkcie",n2:"Screenshoty",n3:"Novinky",n4:"Hrať",h1:"Match-3 RPG, kde meníš farbu — nie miesto.",lead:"Vymieňaj a spájaj žiarivé kryštály a potom spusti Spektrálny Shift: prefarbí celú plochu bez toho, aby pohol jediným kryštálom. Pestuj živé kryštály, lám ľad a kameň, vystroj Princa Prismu a vráť Zmrazenému srdcu život.",play:"▶ Hrať zadarmo",itch:"Hrať na itch.io",note:"Zadarmo v prehliadači — bez sťahovania. Hraj ako hosť, alebo sa prihlás cez Google a ulož si postup kdekoľvek.",b1:"80 príbehových zastávok",b2:"8 kapitol",b3:"Férové turnaje",b4:"Žiadne pay-to-win",f_h:"Prečo hráči zostávajú",f_sub:"Známe match-3 srdce s jedným ťahom, aký žiadna iná hra nemá — a kráľovstvo, ktoré rastie s tebou.",f1h:"Spektrálny Shift",f1:"Podrž a uvidíš náhľad, pusti a celá plocha zmení farbu. Živé kryštály a bomby si svoju nechajú — a zrazu sa spája všetko.",f2h:"Živé kryštály",f2:"Zlaté kryštály rastú na tvojej ploche. Pozbieraj ich pre istý bonus — alebo jeden rozbi pre čisté prekvapenie.",f3h:"Príbehová kampaň",f3:"80 ručne robených zastávok v 8 kapitolách, od Prvého svetla po Srdce bije. Ľad, kameň, Vírové priepasti a Mrázko, strážca zimy.",f4h:"Výstroj Princa",f4:"6 slotov, 24 predmetov, 4 sady so skutočnými bonusmi. Získava sa pomaly hraním — nikdy kúpou, nikdy z loot boxov.",f5h:"Férové turnaje",f5:"Všetci hrajú tú istú plochu. Žiadna výhoda z výstroja, žiadni pomocníci, žiadne pay-to-win — rozhoduje šikovnosť a odmenu dostane každý, kto hrá.",f6h:"Sezónne udalosti",f6:"Vianočné svetlo práve beží, s denným darčekom a sviatočnými zastávkami. Každý deň čaká nová Denná výzva.",s_h:"Ako funguje Shift",s1:"Spájaj kryštály ako zvyčajne a každou zhodou nabíjaš Shift.",s2:"Podrž tlačidlo Shiftu a uvidíš náhľad nových farieb. Potiahnutím mimo zrušíš.",s3:"Pusti — plocha sa prefarbí, živé kryštály si farbu nechajú a reťaze vybuchnú.",g_h:"Screenshoty",g_sub:"Verzia 1.2.0, priamo z hry.",g1:"Hlavné menu",g2:"Hracia plocha",g3:"Mapa kampane",g4:"Turnaj",g5:"Ulož si postup",g6:"Vianočné svetlo",news_h:"Najnovšie správy",news_v:"VERZIA 1.2.0 · 23. DECEMBRA 2026",news_t:"Účty hráčov sú tu",news1:"Prihlás sa cez Google alebo hraj ako hosť — postup, prezývka aj miesto v Turnaji sa uložia.",news2:"Postup hosťa sa prenesie, keď si vytvoríš účet.",news3:"Nové prémiové okno prihlásenia a jasnejšie informácie o súkromí.",news_n:"PRISM SHIFT vzniká s pomocou AI, pod vedením a testovaním človeka. Ďakujeme každému testerovi, ktorý nám pomáha hru zlepšovať.",p_h:"Tvoje kráľovstvo čaká",p_sub:"One touch. One move. Endless possibilities. Začni ako hosť — trvá to päť sekúnd.",play2:"▶ Hrať zadarmo",privacy:"Zásady ochrany súkromia",terms:"Podmienky používania",del:"Zmazanie údajov"},
-cs:{n1:"Funkce",n2:"Screenshoty",n3:"Novinky",n4:"Hrát",h1:"Match-3 RPG, kde měníš barvu — ne místo.",lead:"Vyměňuj a spojuj zářivé krystaly a pak spusť Spektrální Shift: přebarví celou plochu, aniž by pohnul jediným krystalem. Pěstuj živé krystaly, lámej led a kámen, vystroj Prince Prismu a vrať Zmrzlému srdci život.",play:"▶ Hrát zdarma",itch:"Hrát na itch.io",note:"Zdarma v prohlížeči — bez stahování. Hraj jako host, nebo se přihlas přes Google a ulož si postup kdekoli.",b1:"80 příběhových zastávek",b2:"8 kapitol",b3:"Férové turnaje",b4:"Žádné pay-to-win",f_h:"Proč hráči zůstávají",f_sub:"Známé match-3 srdce s jedním tahem, jaký žádná jiná hra nemá — a království, které roste s tebou.",f1h:"Spektrální Shift",f1:"Podrž a uvidíš náhled, pusť a celá plocha změní barvu. Živé krystaly a bomby si svou nechají — a najednou se spojuje všechno.",f2h:"Živé krystaly",f2:"Zlaté krystaly rostou na tvé ploše. Posbírej je pro jistý bonus — nebo jeden rozbij pro čisté překvapení.",f3h:"Příběhová kampaň",f3:"80 ručně dělaných zastávek v 8 kapitolách, od Prvního světla po Srdce bije. Led, kámen, Vírové propasti a Mrázko, strážce zimy.",f4h:"Výstroj Prince",f4:"6 slotů, 24 předmětů, 4 sady se skutečnými bonusy. Získává se pomalu hraním — nikdy koupí, nikdy z loot boxů.",f5h:"Férové turnaje",f5:"Všichni hrají tutéž plochu. Žádná výhoda z výstroje, žádní pomocníci, žádné pay-to-win — rozhoduje šikovnost a odměnu dostane každý, kdo hraje.",f6h:"Sezónní události",f6:"Vánoční světlo právě běží, s denním dárkem a svátečními zastávkami. Každý den čeká nová Denní výzva.",s_h:"Jak funguje Shift",s1:"Spojuj krystaly jako obvykle a každou shodou nabíjíš Shift.",s2:"Podrž tlačítko Shiftu a uvidíš náhled nových barev. Přetažením mimo zrušíš.",s3:"Pusť — plocha se přebarví, živé krystaly si barvu nechají a řetězy vybuchnou.",g_h:"Screenshoty",g_sub:"Verze 1.2.0, přímo ze hry.",g1:"Hlavní menu",g2:"Hrací plocha",g3:"Mapa kampaně",g4:"Turnaj",g5:"Ulož si postup",g6:"Vánoční světlo",news_h:"Nejnovější zprávy",news_v:"VERZE 1.2.0 · 23. PROSINCE 2026",news_t:"Účty hráčů jsou tu",news1:"Přihlas se přes Google nebo hraj jako host — postup, přezdívka i místo v Turnaji se uloží.",news2:"Postup hosta se přenese, když si vytvoříš účet.",news3:"Nové prémiové okno přihlášení a jasnější informace o soukromí.",news_n:"PRISM SHIFT vzniká s pomocí AI, pod vedením a testováním člověka. Děkujeme každému testerovi, který nám pomáhá hru zlepšovat.",p_h:"Tvé království čeká",p_sub:"One touch. One move. Endless possibilities. Začni jako host — trvá to pět sekund.",play2:"▶ Hrát zdarma",privacy:"Zásady ochrany soukromí",terms:"Podmínky používání",del:"Smazání údajů"}};
-const EN={};document.querySelectorAll('[data-i]').forEach(e=>EN[e.dataset.i]=e.textContent);
-function setLang(l){document.documentElement.lang=l;const d=l==='en'?EN:T[l];document.querySelectorAll('[data-i]').forEach(e=>{if(d[e.dataset.i])e.textContent=d[e.dataset.i]});document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));try{localStorage.setItem('ps-lang',l)}catch(e){}}
-document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
-let init='en';try{init=localStorage.getItem('ps-lang')||((navigator.language||'en').slice(0,2))}catch(e){}
+sk:{skip:"Preskočiť na obsah",n1:"Funkcie",nshift:"Shift",n2:"Screenshoty",n3:"Novinky",n4:"Hrať zadarmo",eyebrow:"Verzia 1.2.0 · Hraj zadarmo v prehliadači",h1a:"Zmeň farbu.",h1b:"Nie miesto.",lead:"Vymieňaj a spájaj žiarivé kryštály a potom spusti Spektrálny Shift: prefarbí celú plochu bez toho, aby pohol jediným kryštálom. Pestuj živé kryštály, lám ľad a kameň, vystroj Princa Prismu a vráť Zmrazenému srdcu život.",play:"Hrať zadarmo",itch:"Hrať na itch.io",note:"Zadarmo v prehliadači — bez sťahovania. Hraj ako hosť, alebo sa prihlás cez Google a ulož si postup kdekoľvek.",b1:"80 príbehových zastávok",b2:"8 kapitol",b3:"Férové turnaje",b4:"Žiadne pay-to-win",float1:"Živé kryštály",float1s:"Prekvapenie v každom prasknutí",float2:"Výstroj Princa",float2s:"24 predmetov · 4 sady",scroll:"Objavuj",stat1:"príbehových zastávok",stat2:"kapitol",stat3:"predmetov výstroja",stat4:"jazyky",f_k:"Kráľovstvo, kam sa chceš vrátiť",f_h:"Prečo hráči zostávajú",f_sub:"Známe match-3 srdce s jedným ťahom, aký žiadna iná hra nemá — a kráľovstvo, ktoré rastie s tebou.",only:"Len v PRISM SHIFT",f1h:"Spektrálny Shift",f1:"Podrž a uvidíš náhľad, pusti a celá plocha zmení farbu. Živé kryštály a bomby si svoju nechajú — a zrazu sa spája všetko.",f2h:"Živé kryštály",f2:"Zlaté kryštály rastú na tvojej ploche. Pozbieraj ich pre istý bonus — alebo jeden rozbi pre čisté prekvapenie.",storytag:"Zmrazené srdce",f3h:"Príbehová kampaň",f3:"80 ručne robených zastávok v 8 kapitolách, od Prvého svetla po Srdce bije. Ľad, kameň, Vírové priepasti a Mrázko, strážca zimy.",f4h:"Výstroj Princa",f4:"6 slotov, 24 predmetov, 4 sady so skutočnými bonusmi. Získava sa pomaly hraním — nikdy kúpou, nikdy z loot boxov.",f5h:"Férové turnaje",f5:"Všetci hrajú tú istú plochu. Žiadna výhoda z výstroja, žiadni pomocníci, žiadne pay-to-win — rozhoduje šikovnosť a odmenu dostane každý, kto hrá.",f6h:"Sezónne udalosti",f6:"Vianočné svetlo práve beží, s denným darčekom a sviatočnými zastávkami. Každý deň čaká nová Denná výzva.",s_k:"Vyskúšaj ten nápad",s_h:"Ako funguje Shift",s_sub:"Kryštály sa nepohnú. Ich farby áno. Tento jeden zvrat zmení zaseknutú plochu na reťazovú reakciu.",s1:"Spájaj kryštály ako zvyčajne a každou zhodou nabíjaš Shift.",s2:"Podrž tlačidlo Shiftu a uvidíš náhľad nových farieb. Potiahnutím mimo zrušíš.",s3:"Pusti — plocha sa prefarbí, živé kryštály si farbu nechajú a reťaze vybuchnú.",shiftbtn:"Spusti Shift",shiftnote:"Sleduj zlaté živé kryštály — svoju farbu si nechajú, kým sa všetko ostatné zmení.",g_k:"Priamo z kráľovstva",g_h:"Screenshoty",g_sub:"Verzia 1.2.0, priamo z hry. Ťukni na obrázok a uvidíš ho väčší.",g1:"Hlavné menu",g2:"Hracia plocha",g3:"Mapa kampane",g4:"Turnaj",g5:"Zmrazené srdce",g6:"Vianočné svetlo",news_k:"Z kráľovstva",news_h:"Najnovšie správy",news_v:"VERZIA 1.2.0 · 23. DECEMBRA 2026",news_t:"Účty hráčov sú tu",news1:"Prihlás sa cez Google alebo hraj ako hosť — postup, prezývka aj miesto v Turnaji sa uložia.",news2:"Postup hosťa sa prenesie, keď si vytvoríš účet.",news3:"Nové prémiové okno prihlásenia a jasnejšie informácie o súkromí.",news_n:"PRISM SHIFT vzniká s pomocou AI, pod vedením a testovaním človeka. Ďakujeme každému testerovi, ktorý nám pomáha hru zlepšovať.",q1:"Je PRISM SHIFT zadarmo?",a1:"Áno. Môžeš začať hrať zadarmo v prehliadači ako hosť, bez sťahovania.",q2:"Potrebujem účet?",a2:"Nie. Hostia môžu hrať. Prihlásenie cez Google uloží tvoj postup, prezývku a miesto v Turnaji.",q3:"Je to pay-to-win?",a3:"Nie. Výstroj získavaš hraním, v Turnaji majú všetci tú istú plochu a loot boxy tu nie sú.",q4:"V akých jazykoch môžem hrať?",a4:"Po slovensky, česky a anglicky. Hra môže jazyk nasledovať aj automaticky podľa telefónu.",p_h:"Tvoje kráľovstvo čaká",p_sub:"One touch. One move. Endless possibilities. Začni ako hosť — trvá to päť sekúnd.",play2:"Hrať zadarmo",privacy:"Zásady ochrany súkromia",terms:"Podmienky používania",del:"Zmazanie údajov",foot:"One touch. One move. Endless possibilities.",chain:"Reťazová reakcia! Živé kryštály si farbu nechali."},
+cs:{skip:"Přeskočit na obsah",n1:"Funkce",nshift:"Shift",n2:"Screenshoty",n3:"Novinky",n4:"Hrát zdarma",eyebrow:"Verze 1.2.0 · Hraj zdarma v prohlížeči",h1a:"Změň barvu.",h1b:"Ne místo.",lead:"Vyměňuj a spojuj zářivé krystaly a pak spusť Spektrální Shift: přebarví celou plochu, aniž by pohnul jediným krystalem. Pěstuj živé krystaly, lámej led a kámen, vystroj Prince Prismu a vrať Zmrzlému srdci život.",play:"Hrát zdarma",itch:"Hrát na itch.io",note:"Zdarma v prohlížeči — bez stahování. Hraj jako host, nebo se přihlas přes Google a ulož si postup kdekoli.",b1:"80 příběhových zastávek",b2:"8 kapitol",b3:"Férové turnaje",b4:"Žádné pay-to-win",float1:"Živé krystaly",float1s:"Překvapení v každém prasknutí",float2:"Výstroj Prince",float2s:"24 předmětů · 4 sady",scroll:"Objevuj",stat1:"příběhových zastávek",stat2:"kapitol",stat3:"předmětů výstroje",stat4:"jazyky",f_k:"Království, kam se chceš vrátit",f_h:"Proč hráči zůstávají",f_sub:"Známé match-3 srdce s jedním tahem, jaký žádná jiná hra nemá — a království, které roste s tebou.",only:"Jen v PRISM SHIFT",f1h:"Spektrální Shift",f1:"Podrž a uvidíš náhled, pusť a celá plocha změní barvu. Živé krystaly a bomby si svou nechají — a najednou se spojuje všechno.",f2h:"Živé krystaly",f2:"Zlaté krystaly rostou na tvé ploše. Posbírej je pro jistý bonus — nebo jeden rozbij pro čisté překvapení.",storytag:"Zmrzlé srdce",f3h:"Příběhová kampaň",f3:"80 ručně dělaných zastávek v 8 kapitolách, od Prvního světla po Srdce bije. Led, kámen, Vírové propasti a Mrázko, strážce zimy.",f4h:"Výstroj Prince",f4:"6 slotů, 24 předmětů, 4 sady se skutečnými bonusy. Získává se pomalu hraním — nikdy koupí, nikdy z loot boxů.",f5h:"Férové turnaje",f5:"Všichni hrají tutéž plochu. Žádná výhoda z výstroje, žádní pomocníci, žádné pay-to-win — rozhoduje šikovnost a odměnu dostane každý, kdo hraje.",f6h:"Sezónní události",f6:"Vánoční světlo právě běží, s denním dárkem a svátečními zastávkami. Každý den čeká nová Denní výzva.",s_k:"Vyzkoušej ten nápad",s_h:"Jak funguje Shift",s_sub:"Krystaly se nepohnou. Jejich barvy ano. Tento jeden zvrat změní zaseknutou plochu v řetězovou reakci.",s1:"Spojuj krystaly jako obvykle a každou shodou nabíjíš Shift.",s2:"Podrž tlačítko Shiftu a uvidíš náhled nových barev. Přetažením mimo zrušíš.",s3:"Pusť — plocha se přebarví, živé krystaly si barvu nechají a řetězy vybuchnou.",shiftbtn:"Spusť Shift",shiftnote:"Sleduj zlaté živé krystaly — svou barvu si nechají, zatímco se všechno ostatní změní.",g_k:"Přímo z království",g_h:"Screenshoty",g_sub:"Verze 1.2.0, přímo ze hry. Klepni na obrázek a uvidíš ho větší.",g1:"Hlavní menu",g2:"Hrací plocha",g3:"Mapa kampaně",g4:"Turnaj",g5:"Zmrzlé srdce",g6:"Vánoční světlo",news_k:"Z království",news_h:"Nejnovější zprávy",news_v:"VERZE 1.2.0 · 23. PROSINCE 2026",news_t:"Účty hráčů jsou tu",news1:"Přihlas se přes Google nebo hraj jako host — postup, přezdívka i místo v Turnaji se uloží.",news2:"Postup hosta se přenese, když si vytvoříš účet.",news3:"Nové prémiové okno přihlášení a jasnější informace o soukromí.",news_n:"PRISM SHIFT vzniká s pomocí AI, pod vedením a testováním člověka. Děkujeme každému testerovi, který nám pomáhá hru zlepšovat.",q1:"Je PRISM SHIFT zdarma?",a1:"Ano. Můžeš začít hrát zdarma v prohlížeči jako host, bez stahování.",q2:"Potřebuji účet?",a2:"Ne. Hosté mohou hrát. Přihlášení přes Google uloží tvůj postup, přezdívku a místo v Turnaji.",q3:"Je to pay-to-win?",a3:"Ne. Výstroj získáváš hraním, v Turnaji mají všichni tutéž plochu a loot boxy tu nejsou.",q4:"V jakých jazycích mohu hrát?",a4:"Slovensky, česky a anglicky. Hra může jazyk následovat i automaticky podle telefonu.",p_h:"Tvé království čeká",p_sub:"One touch. One move. Endless possibilities. Začni jako host — trvá to pět sekund.",play2:"Hrát zdarma",privacy:"Zásady ochrany soukromí",terms:"Podmínky používání",del:"Smazání údajů",foot:"One touch. One move. Endless possibilities.",chain:"Řetězová reakce! Živé krystaly si barvu nechaly."}};
+const EN={chain:"Chain reaction! The living crystals kept their color."};
+document.querySelectorAll('[data-i]').forEach(e=>EN[e.dataset.i]=e.textContent);
+let currentLang='en';
+function setLang(l){
+ currentLang=l;document.documentElement.lang=l;
+ const d=l==='en'?EN:T[l];
+ document.querySelectorAll('[data-i]').forEach(e=>{if(d[e.dataset.i])e.textContent=d[e.dataset.i]});
+ document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
+ try{localStorage.setItem('ps-lang',l)}catch(e){}
+}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+let init='en';try{init=localStorage.getItem('ps-lang')||(navigator.language||'en').slice(0,2)}catch(e){}
 setLang(['sk','cs','en'].includes(init)?init:'en');
+
+/* Marquee: duplicate once for a seamless loop */
+const track=document.getElementById('marqueeTrack');track.innerHTML+=track.innerHTML;
+
+/* Hero video: responsive source, muted, no audio track, pause off-screen */
+const video=document.getElementById('heroVideo');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const saveData=!!(navigator.connection&&navigator.connection.saveData);
+function chooseVideo(){
+ const wide=matchMedia('(min-width: 761px) and (orientation: landscape)').matches;
+ const src=wide?video.dataset.wide:video.dataset.portrait;
+ if(video.dataset.loaded!==src){video.dataset.loaded=src;video.src=src;video.load()}
+}
+if(!reduced&&!saveData){
+ chooseVideo();
+ video.play().catch(()=>{});
+ let resizeTimer;addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{chooseVideo();video.play().catch(()=>{})},350)});
+ new IntersectionObserver(entries=>{entries.forEach(en=>{if(en.isIntersecting)video.play().catch(()=>{});else video.pause()})},{threshold:.08}).observe(video);
+}else{video.removeAttribute('autoplay');video.pause()}
+
+/* Snow */
+const canvas=document.getElementById('snow');
+if(canvas&&!reduced){
+ const ctx=canvas.getContext('2d');let W,H,flakes=[],running=true;
+ function size(){const r=canvas.parentElement.getBoundingClientRect();W=canvas.width=Math.min(1600,r.width);H=canvas.height=r.height;
+  const n=Math.min(150,Math.max(55,Math.floor(W/11)));
+  flakes=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:.7+Math.random()*2.3,s:.25+Math.random()*.85,d:Math.random()*Math.PI*2,o:.28+Math.random()*.65}));}
+ size();addEventListener('resize',size);
+ new IntersectionObserver(e=>running=e[0].isIntersecting).observe(canvas);
+ (function draw(t){requestAnimationFrame(draw);if(!running)return;ctx.clearRect(0,0,W,H);
+  for(const f of flakes){f.y+=f.s;f.x+=Math.sin(t/1400+f.d)*.28;if(f.y>H+6){f.y=-6;f.x=Math.random()*W}if(f.x>W+6)f.x=-6;if(f.x<-6)f.x=W+6;
+   ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,7);ctx.fillStyle=`rgba(255,255,255,${f.o})`;ctx.shadowColor='rgba(190,230,255,.9)';ctx.shadowBlur=7;ctx.fill();}
+ })(0);
+}
+
+/* Reveal + counters */
+const revealIO=new IntersectionObserver(entries=>entries.forEach(en=>{
+ if(!en.isIntersecting)return;en.target.classList.add('in');
+ en.target.querySelectorAll('[data-count]').forEach(el=>{
+  const end=+el.dataset.count,start=performance.now(),dur=reduced?1:1250;
+  (function tick(now){const p=Math.min(1,(now-start)/dur);el.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)})(start);
+ });
+ revealIO.unobserve(en.target);
+}),{threshold:.14});
+document.querySelectorAll('.reveal').forEach(el=>revealIO.observe(el));
+
+/* Gentle hero parallax */
+if(!reduced&&matchMedia('(pointer:fine)').matches){
+ const hero=document.querySelector('.hero'),logo=document.getElementById('logoStage'),phone=document.getElementById('phoneWrap');
+ hero.addEventListener('pointermove',e=>{
+  const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  logo.style.transform=`perspective(900px) rotateY(${x*4}deg) rotateX(${-y*3}deg) translate3d(${x*8}px,${y*6}px,0)`;
+  phone.style.transform=`perspective(1000px) rotateY(${-x*7}deg) rotateX(${y*5}deg) translate3d(${x*-12}px,${y*-9}px,0)`;
+ });
+ hero.addEventListener('pointerleave',()=>{logo.style.transform='';phone.style.transform=''});
+}
+
+/* Interactive Shift preview */
+const board=document.getElementById('shiftBoard');
+const colors=['#35c8ff','#ff5fa2','#35e0a1','#9b6bff','#ffb340','#ff6b5e'];
+const next=['#ff5fa2','#35e0a1','#9b6bff','#ffb340','#35c8ff','#35c8ff'];
+const pattern=[0,1,2,3,4,5,0, 2,3,4,5,0,1,2, 4,5,0,1,2,3,4, 1,2,3,4,5,0,1, 3,4,5,0,1,2,3, 5,0,1,2,3,4,5];
+const living=new Set([9,17,24,31]);
+pattern.forEach((c,i)=>{
+ const cell=document.createElement('div');cell.className='cell';
+ const gem=document.createElement('div');gem.className='gem-shape'+(living.has(i)?' living':'');
+ gem.style.setProperty('--c',colors[c]);gem.style.setProperty('--next',next[c]);
+ gem.style.transitionDelay=(i%7*28+Math.floor(i/7)*18)+'ms';
+ cell.appendChild(gem);board.appendChild(cell);
+});
+let shifted=false;
+document.getElementById('shiftButton').addEventListener('click',()=>{
+ shifted=!shifted;board.classList.toggle('shifted',shifted);
+ document.getElementById('chainText').textContent=shifted?(currentLang==='en'?EN.chain:T[currentLang].chain):'';
+});
+
+/* Gallery lightbox */
+const dialog=document.getElementById('lightbox'),dialogImg=document.getElementById('lightboxImg');
+document.querySelectorAll('.gallery figure').forEach(fig=>{
+ const open=()=>{const img=fig.querySelector('img');dialogImg.src=img.src;dialogImg.alt=img.alt;dialog.showModal()};
+ fig.addEventListener('click',open);
+ fig.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+});
+document.getElementById('lightboxClose').addEventListener('click',()=>dialog.close());
+dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
 </script>
 </body>
 </html>
