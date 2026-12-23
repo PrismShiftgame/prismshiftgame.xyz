@@ -222,7 +222,7 @@ footer a{color:#dbeafe;text-decoration:none;font-weight:700}footer a:hover{color
  .gallery{grid-template-columns:repeat(3,1fr)}.shift-lab,.news-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:720px){
- .wrap{width:calc(100% - 28px)}.nav{min-height:64px;gap:8px}.brand{gap:7px;font-size:.76rem;letter-spacing:.09em}.brand img{width:38px;height:38px}.brand small{display:none}.nav nav{gap:2px}.nav nav>a:not(.nav-play){display:none}.nav nav>a{padding:8px 10px;white-space:nowrap;font-size:.86rem}.lang{margin-left:1px}.lang button{padding:4px 6px;font-size:.72rem}
+ .wrap{width:calc(100% - 28px)}.nav{min-height:64px;gap:8px}.brand{gap:7px;font-size:.76rem;letter-spacing:.09em}.brand img{width:38px;height:38px}.brand small{display:none}.nav nav{gap:2px}.nav nav>a:not(.nav-play){display:none}.nav nav>a{padding:8px 10px;white-space:nowrap;font-size:.86rem}.lang{margin-left:1px}.lang button{padding:8px 9px;font-size:.72rem;min-width:38px;min-height:36px}
  .hero{padding:104px 0 86px}.hero-shade{background:linear-gradient(0deg,var(--bg) 0%,rgba(3,12,25,.28) 34%,rgba(3,12,25,.58)),linear-gradient(90deg,rgba(3,12,25,.72),rgba(3,12,25,.28))}
  .eyebrow{font-size:.68rem}.logo-stage{width:104%;margin-left:-2%}.tag{letter-spacing:.12em}
  .cta .btn{flex:1 1 100%}.float-card{font-size:.8rem;padding:9px 11px}.float-card.one{left:-4px}.float-card.two{right:-2px}
@@ -438,15 +438,19 @@ const EN={chain:"Chain reaction! The living crystals kept their color."};
 document.querySelectorAll('[data-i]').forEach(e=>EN[e.dataset.i]=e.textContent);
 let currentLang='en';
 function setLang(l){
+ if(!['sk','cs','en'].includes(l))l='en';
  currentLang=l;document.documentElement.lang=l;
  const d=l==='en'?EN:T[l];
  document.querySelectorAll('[data-i]').forEach(e=>{if(d[e.dataset.i])e.textContent=d[e.dataset.i]});
- document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
+ document.querySelectorAll('.lang button').forEach(b=>{b.classList.toggle('on',b.dataset.lang===l);b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false')});
  try{localStorage.setItem('ps-lang',l)}catch(e){}
 }
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.lang button[data-lang]');if(b)setLang(b.dataset.lang)});
 let init='en';try{init=localStorage.getItem('ps-lang')||(navigator.language||'en').slice(0,2)}catch(e){}
 setLang(['sk','cs','en'].includes(init)?init:'en');
+</script>
+<script>
 
 /* Marquee: duplicate once for a seamless loop */
 const track=document.getElementById('marqueeTrack');track.innerHTML+=track.innerHTML;
