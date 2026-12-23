@@ -89,7 +89,9 @@ h1 .grad{background:linear-gradient(92deg,#fff3c4,var(--gold) 42%,#7deeff 78%,#d
 .phone{position:relative;border-radius:38px;border:3px solid rgba(255,228,154,.62);box-shadow:var(--shadow),0 0 0 9px rgba(5,18,36,.72),0 0 64px rgba(85,230,255,.22);overflow:hidden;animation:phoneFloat 7s ease-in-out infinite;background:#071a33}
 @keyframes phoneFloat{50%{transform:translateY(-12px) rotate(.6deg)}}
 .phone img{width:100%;aspect-ratio:595/788;object-fit:cover}
-.float-card{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;padding:11px 14px;border:1px solid var(--line);border-radius:18px;background:rgba(5,20,40,.78);backdrop-filter:blur(14px);box-shadow:0 18px 44px rgba(0,0,0,.42);font-weight:850;font-size:.9rem}
+.float-card{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;padding:11px 14px;border:1px solid var(--line);border-radius:18px;background:rgba(5,20,40,.78);backdrop-filter:blur(14px);box-shadow:0 18px 44px rgba(0,0,0,.42);font-weight:850;font-size:.9rem;color:var(--text);text-decoration:none;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s}
+.float-card:hover{border-color:var(--gold2);background:rgba(9,32,62,.92);box-shadow:0 20px 48px rgba(0,0,0,.5),0 0 24px rgba(242,193,78,.28)}
+#living-crystals,#equipment{scroll-margin-top:96px}
 .float-card small{display:block;color:var(--muted);font-weight:650}
 .float-card .gem{font-size:1.35rem;filter:drop-shadow(0 0 10px var(--cyan))}
 .float-card.one{left:-76px;top:17%;animation:floaty 5.5s ease-in-out infinite}
@@ -274,8 +276,8 @@ footer a{color:#dbeafe;text-decoration:none;font-weight:700}footer a:hover{color
 </div>
 <div class="phone-wrap" id="phoneWrap">
 <div class="phone"><img src="/assets/menu.jpg" alt="PRISM SHIFT main menu, version 1.2.0" width="595" height="788"></div>
-<div class="float-card one"><span class="gem">◆</span><span><span data-i="float1">Living crystals</span><small data-i="float1s">A surprise in every crack</small></span></div>
-<div class="float-card two"><span class="gem">♛</span><span><span data-i="float2">Prince's equipment</span><small data-i="float2s">24 items · 4 sets</small></span></div>
+<a class="float-card one" href="#living-crystals"><span class="gem">◆</span><span><span data-i="float1">Living crystals</span><small data-i="float1s">A surprise in every crack</small></span></a>
+<a class="float-card two" href="#equipment"><span class="gem">♛</span><span><span data-i="float2">Prince's equipment</span><small data-i="float2s">24 items · 4 sets</small></span></a>
 </div>
 </div>
 <a class="scroll-cue" href="#features"><span data-i="scroll">Discover</span><span aria-hidden="true"></span></a>
@@ -299,7 +301,7 @@ footer a{color:#dbeafe;text-decoration:none;font-weight:700}footer a:hover{color
 <p class="sub" data-i="f_sub">A familiar match-3 heart with one move no other game has — and a kingdom that grows with you.</p></div>
 <div class="bento">
 <article class="card feature reveal"><img src="/assets/board.jpg" alt="PRISM SHIFT game board" loading="lazy"><div class="copy"><span class="mini-tag" data-i="only">Only in PRISM SHIFT</span><h3 data-i="f1h">Spectral Shift</h3><p data-i="f1">Hold to preview, release to recolor every crystal on the board. Living crystals and bombs keep their color — and suddenly everything matches.</p></div></article>
-<article class="card reveal"><div class="copy"><div class="ico">✨</div><h3 data-i="f2h">Living crystals</h3><p data-i="f2">Golden crystals grow on your board. Harvest them for a safe bonus — or crack one open for a pure surprise.</p></div></article>
+<article class="card reveal" id="living-crystals"><div class="copy"><div class="ico">✨</div><h3 data-i="f2h">Living crystals</h3><p data-i="f2">Golden crystals grow on your board. Harvest them for a safe bonus — or crack one open for a pure surprise.</p></div></article>
 <article class="card reveal"><div class="copy"><div class="ico">♛</div><h3 data-i="f4h">Prince's equipment</h3><p data-i="f4">6 slots, 24 items, 4 sets with real bonuses. Earned slowly by playing — never bought, never from loot boxes.</p></div></article>
 <article class="card wide reveal"><img src="/assets/campaign-map.jpg" alt="PRISM SHIFT campaign map" loading="lazy"><div class="copy"><span class="mini-tag" data-i="storytag">The Frozen Heart</span><h3 data-i="f3h">A story campaign</h3><p data-i="f3">80 hand-made stops across 8 chapters, from the First Light to the Beating Heart. Ice, stone, whirlpool abysses and Mrázko, guardian of winter.</p></div></article>
 <article class="card reveal"><div class="copy"><div class="ico">🏆</div><h3 data-i="f5h">Fair tournaments</h3><p data-i="f5">Everyone plays the same board. No equipment advantage, no helpers, no pay-to-win — skill decides, and everyone who plays earns a reward.</p></div></article>
@@ -354,7 +356,7 @@ footer a{color:#dbeafe;text-decoration:none;font-weight:700}footer a:hover{color
 <div class="vs" aria-hidden="true">VS</div>
 <article class="hero-card reveal"><img src="/assets/mrazko.jpg" alt="Mrázko, guardian of winter, from the PRISM SHIFT intro" loading="lazy"><div class="copy"><span class="mini-tag" data-i="mraz_tag">Guardian of winter</span><h3>Mrázko</h3><p data-i="mraz_p">Ancient, lonely and afraid of losing winter. He petrifies crystals, shifts your colors back — and guards a piece of the heart on his chest.</p></div></article>
 </div>
-<div class="gear-strip reveal">
+<div class="gear-strip reveal" id="equipment">
 <img src="/assets/equipment.jpg" alt="Prince Prisma equipment screen" loading="lazy">
 <div><p class="kicker" data-i="gear_k">RPG equipment</p><h3 data-i="gear_h">Grow stronger, slowly and fairly</h3>
 <p data-i="gear_p">Six slots, 24 items and 4 sets with bonuses for 2, 4 and 6 pieces. Everything is earned by playing — no loot boxes, no buying power.</p>
