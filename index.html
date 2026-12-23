@@ -137,14 +137,16 @@ h2{font-size:clamp(2rem,4.4vw,3.45rem);line-height:1.08;letter-spacing:-.03em;ma
 .step b{flex:0 0 42px;height:42px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#261700;font-size:1.1rem}
 .step p{margin:0;color:var(--muted)}
 .board-shell{position:relative;padding:18px;border-radius:30px;background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.03));border:1px solid rgba(255,228,154,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 28px 70px rgba(0,0,0,.42)}
-.board{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;aspect-ratio:7/6}
-.cell{display:grid;place-items:center;border-radius:14px;background:rgba(3,14,29,.58);box-shadow:inset 0 0 0 1px rgba(160,200,255,.1)}
-.gem-shape{width:72%;aspect-ratio:1;clip-path:polygon(50% 0,92% 28%,78% 100%,22% 100%,8% 28%);background:linear-gradient(145deg,#fff8,var(--c) 34%,#071a33 125%);filter:drop-shadow(0 7px 10px rgba(0,0,0,.42)) drop-shadow(0 0 9px var(--c));transition:background .55s,transform .55s cubic-bezier(.16,1,.3,1),filter .55s}
-.cell:nth-child(3n) .gem-shape{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
-.cell:nth-child(4n) .gem-shape{clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%)}
-.board.shifted .gem-shape:not(.living){--c:var(--next);transform:rotate(180deg) scale(1.12)}
-.gem-shape.living{--c:#ffd84d;animation:living 1.7s ease-in-out infinite}
-@keyframes living{50%{transform:scale(1.18);filter:drop-shadow(0 0 20px #ffd84d)}}
+ .real-board{position:relative;overflow:hidden;border-radius:22px;aspect-ratio:379/429;background:#04101f}
+.real-board img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.real-board .shifted-layer{filter:hue-rotate(115deg) saturate(1.45) brightness(1.12);clip-path:inset(0 100% 0 0);transition:clip-path .9s cubic-bezier(.16,1,.3,1)}
+.real-board.shifted .shifted-layer{clip-path:inset(0 0 0 0)}
+.real-board .prism-sweep{position:absolute;inset:-20% -60%;background:linear-gradient(100deg,transparent 38%,rgba(125,238,255,.0) 44%,rgba(125,238,255,.55) 48%,rgba(255,122,217,.6) 51%,rgba(255,228,154,.65) 54%,transparent 62%);transform:translateX(-70%);pointer-events:none;mix-blend-mode:screen}
+.real-board.shifted .prism-sweep{animation:prismSweep .95s cubic-bezier(.16,1,.3,1)}
+@keyframes prismSweep{to{transform:translateX(70%)}}
+.real-board .prism-flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.75),rgba(183,140,255,.25) 42%,transparent 68%);opacity:0;pointer-events:none}
+.real-board.shifted .prism-flash{animation:prismFlash .8s ease-out}
+@keyframes prismFlash{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
 .board-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px;flex-wrap:wrap}
 .shift-btn{border:0;cursor:pointer;color:#261700;background:linear-gradient(90deg,#7deeff,#b78cff,#ff7ad9,#ffe49a);background-size:220% 100%;box-shadow:0 14px 34px rgba(183,140,255,.34)}
 .shift-btn:hover{background-position:100% 0}
@@ -284,7 +286,7 @@ footer a{color:#dbeafe;text-decoration:none;font-weight:700}footer a:hover{color
 </div>
 <div>
 <div class="board-shell">
-<div class="board" id="shiftBoard" aria-label="Interactive Spectral Shift preview"></div>
+<div class="real-board" id="shiftBoard" aria-label="Interactive Spectral Shift preview on the real game board"><img src="/assets/board-real.jpg" alt="Real PRISM SHIFT game board"><img class="shifted-layer" src="/assets/board-real.jpg" alt="" aria-hidden="true"><div class="prism-sweep"></div><div class="prism-flash"></div></div>
 <div class="board-actions">
 <button class="btn shift-btn" id="shiftButton" type="button"><span aria-hidden="true">◆</span><span data-i="shiftbtn">Release the Shift</span></button>
 <span class="chain" id="chainText" aria-live="polite"></span>
@@ -303,7 +305,7 @@ footer a{color:#dbeafe;text-decoration:none;font-weight:700}footer a:hover{color
 <figure tabindex="0"><img src="/assets/board.jpg" alt="Game board" loading="lazy"><figcaption data-i="g2">The board</figcaption></figure>
 <figure tabindex="0"><img src="/assets/campaign-map.jpg" alt="Campaign map" loading="lazy"><figcaption data-i="g3">Campaign map</figcaption></figure>
 <figure tabindex="0"><img src="/assets/tournament.jpg" alt="Tournament" loading="lazy"><figcaption data-i="g4">Tournament</figcaption></figure>
-<figure tabindex="0"><img src="/assets/kingdom-bg.jpg" alt="The Frozen Heart kingdom under the aurora" loading="lazy"><figcaption data-i="g5">The Frozen Heart</figcaption></figure>
+<figure tabindex="0"><img src="/assets/frozen-heart.jpg" alt="The Frozen Heart from the PRISM SHIFT intro" loading="lazy"><figcaption data-i="g5">The Frozen Heart</figcaption></figure>
 <figure tabindex="0"><img src="/assets/christmas.jpg" alt="Christmas Light event" loading="lazy"><figcaption data-i="g6">Christmas Light</figcaption></figure>
 </div>
 </div></section>
@@ -433,18 +435,12 @@ if(!reduced&&matchMedia('(pointer:fine)').matches){
  hero.addEventListener('pointerleave',()=>{logo.style.transform='';phone.style.transform=''});
 }
 
-/* Interactive Shift preview */
+/* Interactive Shift on the real board */
 const board=document.getElementById('shiftBoard');
-const colors=['#35c8ff','#ff5fa2','#35e0a1','#9b6bff','#ffb340','#ff6b5e'];
-const next=['#ff5fa2','#35e0a1','#9b6bff','#ffb340','#35c8ff','#35c8ff'];
-const pattern=[0,1,2,3,4,5,0, 2,3,4,5,0,1,2, 4,5,0,1,2,3,4, 1,2,3,4,5,0,1, 3,4,5,0,1,2,3, 5,0,1,2,3,4,5];
-const living=new Set([9,17,24,31]);
-pattern.forEach((c,i)=>{
- const cell=document.createElement('div');cell.className='cell';
- const gem=document.createElement('div');gem.className='gem-shape'+(living.has(i)?' living':'');
- gem.style.setProperty('--c',colors[c]);gem.style.setProperty('--next',next[c]);
- gem.style.transitionDelay=(i%7*28+Math.floor(i/7)*18)+'ms';
- cell.appendChild(gem);board.appendChild(cell);
+let shifted=false;
+document.getElementById('shiftButton').addEventListener('click',()=>{
+ shifted=!shifted;board.classList.remove('shifted');void board.offsetWidth;board.classList.toggle('shifted',shifted);
+ document.getElementById('chainText').textContent=shifted?(currentLang==='en'?EN.chain:T[currentLang].chain):'';
 });
 let shifted=false;
 document.getElementById('shiftButton').addEventListener('click',()=>{
