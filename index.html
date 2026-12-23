@@ -443,12 +443,23 @@ function setLang(l){
  const d=l==='en'?EN:T[l];
  document.querySelectorAll('[data-i]').forEach(e=>{if(d[e.dataset.i])e.textContent=d[e.dataset.i]});
  document.querySelectorAll('.lang button').forEach(b=>{b.classList.toggle('on',b.dataset.lang===l);b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false')});
- try{localStorage.setItem('ps-lang',l)}catch(e){}
 }
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.lang button[data-lang]');if(b)setLang(b.dataset.lang)});
-let init='en';try{init=localStorage.getItem('ps-lang')||(navigator.language||'en').slice(0,2)}catch(e){}
-setLang(['sk','cs','en'].includes(init)?init:'en');
+/* Like the game in AUTO mode: every load follows the system/browser language.
+   SK/CS systems get SK/CS, everyone else EN. The SK/CS/EN switcher still
+   changes the language for the current visit, but is not stored, so it can
+   never override the system language on the next load. */
+function systemLang(){
+ const list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'en'];
+ for(const item of list){
+  const code=String(item||'').toLowerCase().split('-')[0];
+  if(['sk','cs','en'].includes(code))return code;
+ }
+ return 'en';
+}
+try{localStorage.removeItem('ps-lang')}catch(e){}
+setLang(systemLang());
 </script>
 <script>
 
