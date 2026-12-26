@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PRISM SHIFT — Official Site | Crystal Match-3 RPG</title>
-<meta name="description" content="PRISM SHIFT is a crystal match-3 RPG with the unique Shift – Prince's Light. 100 rounds, 10 chapters, fair tournaments, Prince Prisma's equipment and living crystals. Play free in your browser.">
+<meta name="description" content="PRISM SHIFT version 1.2.0: 100 rounds in 10 chapters, a new little Prince B, and Shift – Prince's Light. No ads, no pay-to-win, no loot boxes.">
 <meta name="theme-color" content="#04101f">
 <link rel="canonical" href="https://prismshiftgame.xyz/">
 <meta property="og:title" content="PRISM SHIFT — One touch. One move. Endless possibilities.">
-<meta property="og:description" content="A crystal match-3 RPG. Change a crystal's color without moving it, grow living crystals and save the Frozen Heart.">
+<meta property="og:description" content="Version 1.2.0: 100 rounds in 10 chapters. Shift – Prince's Light turns every crystal to one color. A new little Prince B.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://prismshiftgame.xyz/">
 <meta property="og:image" content="https://prismshiftgame.xyz/assets/og-cover.jpg">
@@ -381,8 +381,8 @@ footer a{color:#dbeafe;text-decoration:none;font-weight:700}footer a:hover{color
 <div class="section-head reveal"><p class="kicker" data-i="news_k">From the kingdom</p><h2 data-i="news_h">Latest news</h2></div>
 <div class="news-grid">
 <article class="news reveal">
-<p class="ver" data-i="news_v">VERSION 1.2.0 · DECEMBER 23, 2026</p>
-<h3 data-i="news_t">Player Version 1.2.0 is here</h3>
+<p class="ver" data-i="news_v">VERSION 1.2.0 · DECEMBER 26, 2026</p>
+<h3 data-i="news_t">Version 1.2.0 is here</h3>
 <ul>
 <li data-i="news1">Sign in with Google or No ads, no pay-to-win, no loot boxes. Made with AI assistance.</li>
 <li data-i="news2">Guest progress carries over when you create your account.</li>
@@ -537,11 +537,11 @@ const ROMAN=["I","II","III","IV","V","VI","VII","VIII","IX","X"];
 let chapterIdx=0,chapterTimer=null;
 const pathEl=document.getElementById('chapterPath');
 function renderChapter(){
- const list=CHAPTERS[currentLang]||CHAPTERS.en,c=list[chapterIdx];
+ const list=(CHAPTERS[currentLang]&&CHAPTERS[currentLang][chapterIdx])?CHAPTERS[currentLang]:CHAPTERS.en,c=list[chapterIdx];
  const word={en:"Chapter",sk:"Kapitola",cs:"Kapitola"}[currentLang];
  const rounds={en:"Stops",sk:"Kolá",cs:"Kolá"}[currentLang];
- const boss={en:"Boss at stop "+((chapterIdx+1)*10),sk:"Boss na zastávke "+((chapterIdx+1)*10),cs:"Boss na zastávce "+((chapterIdx+1)*10)}[currentLang];
- document.getElementById('chapterTag').textContent=word+" "+ROMAN[chapterIdx]+" · "+stops+" "+(chapterIdx*10+1)+"–"+((chapterIdx+1)*10);
+ const boss={en:"boss at round "+((chapterIdx+1)*10),sk:"Boss v kole "+((chapterIdx+1)*10),cs:"Boss v kole "+((chapterIdx+1)*10)}[currentLang];
+ document.getElementById('chapterTag').textContent=word+" "+ROMAN[chapterIdx]+" · "+rounds+" "+(chapterIdx*10+1)+"–"+((chapterIdx+1)*10);
  document.getElementById('chapterTitle').textContent=c[0];
  document.getElementById('chapterText').textContent=c[1];
  document.getElementById('chapterNew').textContent=c[2];
